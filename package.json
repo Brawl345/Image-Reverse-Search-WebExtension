@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "tsx build.ts",
     "build": "cross-env NODE_ENV=\"production\" tsx build.ts",
+    "build-for-amo": "npm run build",
     "test": "vitest run",
     "start:chrome": "web-ext run --no-reload -t chromium",
     "start:firefox": "web-ext run --no-reload -t firefox-desktop",
