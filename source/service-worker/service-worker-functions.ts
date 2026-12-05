@@ -6,12 +6,8 @@ const PARENT_ID = 'Image-Reverse-Search';
 const OPEN_ALL_ID = 'openAll';
 
 export const setupContextMenu = async () => {
-  const {
-    storageProviders,
-    showOpenAll,
-    showOpenAllAtTop,
-    searchAllByDefault,
-  } = await getOptions();
+  const { storageProviders, showOpenAll, showOpenAllAtTop, searchAllByDefault } =
+    await getOptions();
 
   chrome.contextMenus.removeAll();
   const selectedProviders = storageProviders.filter((p) => p.selected);
@@ -65,7 +61,6 @@ export const setupContextMenu = async () => {
       chrome.contextMenus.create(contextMenuOptions);
     } catch {
       // when the browser doesn't support icons for submenus
-      // biome-ignore lint/performance/noDelete: is safe here
       delete contextMenuOptions.icons;
       chrome.contextMenus.create(contextMenuOptions);
     }
@@ -118,9 +113,7 @@ export const onReverseSearch: (
   const { openTabAt, openInBackground, storageProviders } = await getOptions();
 
   const activeProviders = storageProviders.filter((provider) =>
-    menuItemId === OPEN_ALL_ID
-      ? provider.selected
-      : provider.name === menuItemId,
+    menuItemId === OPEN_ALL_ID ? provider.selected : provider.name === menuItemId,
   );
 
   if (menuItemId === OPEN_ALL_ID) {
@@ -149,9 +142,7 @@ export const onReverseSearch: (
         imgSrcUrl = imgSrcUrl.replace(/^https?:\/\//, '');
       }
 
-      const encodedImgSrcUrl = provider.doNotEncodeUrl
-        ? imgSrcUrl
-        : encodeURIComponent(imgSrcUrl);
+      const encodedImgSrcUrl = provider.doNotEncodeUrl ? imgSrcUrl : encodeURIComponent(imgSrcUrl);
 
       if (!provider.method || provider.method === 'GET') {
         const providerUrl = provider.url.includes('%s')

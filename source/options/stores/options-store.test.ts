@@ -25,19 +25,14 @@ describe('Options Store', () => {
 
   const expectLastProviderToEqual = (expectedProvider: StorageProvider) => {
     const updatedStore = getUpdatedStore();
-    expect(
-      updatedStore.storageProviders[updatedStore.storageProviders.length - 1],
-    ).toStrictEqual(expectedProvider);
-  };
-
-  const expectProviderAtIndexToEqual = (
-    index: number,
-    expectedProvider: StorageProvider,
-  ) => {
-    const updatedStore = getUpdatedStore();
-    expect(updatedStore.storageProviders[index]).toStrictEqual(
+    expect(updatedStore.storageProviders[updatedStore.storageProviders.length - 1]).toStrictEqual(
       expectedProvider,
     );
+  };
+
+  const expectProviderAtIndexToEqual = (index: number, expectedProvider: StorageProvider) => {
+    const updatedStore = getUpdatedStore();
+    expect(updatedStore.storageProviders[index]).toStrictEqual(expectedProvider);
   };
 
   it('should initialize with default options', () => {
@@ -60,13 +55,9 @@ describe('Options Store', () => {
     store.addProvider();
     store.resetProviders();
     const updatedStore = getUpdatedStore();
-    expect(updatedStore.storageProviders).toStrictEqual(
-      defaultOptions.storageProviders,
-    );
+    expect(updatedStore.storageProviders).toStrictEqual(defaultOptions.storageProviders);
     expectLastProviderToEqual(
-      defaultOptions.storageProviders[
-        defaultOptions.storageProviders.length - 1
-      ],
+      defaultOptions.storageProviders[defaultOptions.storageProviders.length - 1],
     );
   });
 
@@ -88,9 +79,7 @@ describe('Options Store', () => {
   it('should move last provider down', () => {
     store.moveProviderDown(defaultOptions.storageProviders.length - 1);
     expectFirstProviderToEqual(
-      defaultOptions.storageProviders[
-        defaultOptions.storageProviders.length - 1
-      ],
+      defaultOptions.storageProviders[defaultOptions.storageProviders.length - 1],
     );
   });
 

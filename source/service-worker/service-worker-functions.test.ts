@@ -63,7 +63,7 @@ describe('Service Worker Functions', () => {
           editable: false,
           pageUrl: 'https://example.com',
         },
-        mockTab as chrome.tabs.Tab
+        mockTab as chrome.tabs.Tab,
       );
 
       expect(mockChrome.tabs.create).toHaveBeenCalledWith({
@@ -94,9 +94,7 @@ describe('Service Worker Functions', () => {
       });
 
       mockChrome.tabs.create.mockResolvedValue({ id: 2 });
-      mockChrome.runtime.getURL.mockReturnValue(
-        'chrome-extension://test/post-form.html'
-      );
+      mockChrome.runtime.getURL.mockReturnValue('chrome-extension://test/post-form.html');
 
       await onReverseSearch(
         {
@@ -105,14 +103,14 @@ describe('Service Worker Functions', () => {
           editable: false,
           pageUrl: 'https://example.com',
         },
-        mockTab as chrome.tabs.Tab
+        mockTab as chrome.tabs.Tab,
       );
 
       // Verify tab creation with POST form URL
       expect(mockChrome.runtime.getURL).toHaveBeenCalledWith('post-form.html');
       expect(mockChrome.tabs.create).toHaveBeenCalledWith({
         url: expect.stringMatching(
-          /chrome-extension:\/\/test\/post-form\.html\?action=https%3A%2F%2Fsearch\.example\.com%2F&fieldName=imageUrl&fieldValue=https%253A%252F%252Fexample\.com%252Fimage\.jpg&contentType=application%2Fx-www-form-urlencoded/
+          /chrome-extension:\/\/test\/post-form\.html\?action=https%3A%2F%2Fsearch\.example\.com%2F&fieldName=imageUrl&fieldValue=https%253A%252F%252Fexample\.com%252Fimage\.jpg&contentType=application%2Fx-www-form-urlencoded/,
         ),
         active: true,
         index: 1,
@@ -140,9 +138,7 @@ describe('Service Worker Functions', () => {
       });
 
       mockChrome.tabs.create.mockResolvedValue({ id: 2 });
-      mockChrome.runtime.getURL.mockReturnValue(
-        'chrome-extension://test/post-form.html'
-      );
+      mockChrome.runtime.getURL.mockReturnValue('chrome-extension://test/post-form.html');
 
       await onReverseSearch(
         {
@@ -151,7 +147,7 @@ describe('Service Worker Functions', () => {
           editable: false,
           pageUrl: 'https://example.com',
         },
-        mockTab as chrome.tabs.Tab
+        mockTab as chrome.tabs.Tab,
       );
 
       // Verify URL contains multipart content type
@@ -180,9 +176,7 @@ describe('Service Worker Functions', () => {
       });
 
       mockChrome.tabs.create.mockResolvedValue({ id: 2 });
-      mockChrome.runtime.getURL.mockReturnValue(
-        'chrome-extension://test/post-form.html'
-      );
+      mockChrome.runtime.getURL.mockReturnValue('chrome-extension://test/post-form.html');
 
       await onReverseSearch(
         {
@@ -191,14 +185,12 @@ describe('Service Worker Functions', () => {
           editable: false,
           pageUrl: 'https://example.com',
         },
-        mockTab as chrome.tabs.Tab
+        mockTab as chrome.tabs.Tab,
       );
 
       // Verify URL contains correct action without %s
       const call = mockChrome.tabs.create.mock.calls[0][0];
-      expect(call.url).toContain(
-        'action=https%3A%2F%2Fsearch.example.com%2Fupload'
-      );
+      expect(call.url).toContain('action=https%3A%2F%2Fsearch.example.com%2Fupload');
       expect(call.url).toContain('fieldName=url');
     });
   });

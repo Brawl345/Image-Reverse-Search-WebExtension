@@ -4,9 +4,7 @@ import type { Options } from '../../types';
 import { arraymove, getLowerIndex, getUpperIndex } from '../../utils.js';
 
 const createStore = () => {
-  const { subscribe, set, update } = writable<Options>(
-    structuredClone(defaultOptions),
-  );
+  const { subscribe, set, update } = writable<Options>(structuredClone(defaultOptions));
 
   return {
     set,
@@ -20,9 +18,7 @@ const createStore = () => {
     removeProvider: (indexToRemove: number) =>
       update((previous) => ({
         ...previous,
-        storageProviders: previous.storageProviders.filter(
-          (_, i) => i !== indexToRemove,
-        ),
+        storageProviders: previous.storageProviders.filter((_, i) => i !== indexToRemove),
       })),
     resetProviders: () =>
       update((previous) => ({
@@ -52,11 +48,7 @@ const createStore = () => {
     moveProviderToPosition: (fromIndex: number, toIndex: number) =>
       update((previous) => ({
         ...previous,
-        storageProviders: arraymove(
-          previous.storageProviders,
-          fromIndex,
-          toIndex,
-        ),
+        storageProviders: arraymove(previous.storageProviders, fromIndex, toIndex),
       })),
     loadFromStorage: async () => set(await getOptions()),
   };

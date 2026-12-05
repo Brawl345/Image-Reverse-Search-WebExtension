@@ -35,11 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const urlParams = new URLSearchParams(window.location.search);
-  if (
-    urlParams.has('action') &&
-    urlParams.has('fieldName') &&
-    urlParams.has('fieldValue')
-  ) {
+  if (urlParams.has('action') && urlParams.has('fieldName') && urlParams.has('fieldValue')) {
     const action = decodeURIComponent(urlParams.get('action'));
     const fieldName = decodeURIComponent(urlParams.get('fieldName'));
     const fieldValue = decodeURIComponent(urlParams.get('fieldValue'));

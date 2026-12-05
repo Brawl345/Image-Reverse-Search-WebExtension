@@ -122,10 +122,10 @@ export const defaultOptions: Options = Object.freeze({
 });
 
 export const getOptions: () => Promise<Options> = async () => {
-  const options = await chrome.storage.sync.get(defaultOptions) as Options;
+  const options = (await chrome.storage.sync.get(defaultOptions)) as Options;
 
   // Ensure backward compatibility by adding default values for new properties
-  options.storageProviders = options.storageProviders.map(provider => ({
+  options.storageProviders = options.storageProviders.map((provider) => ({
     ...provider,
     method: provider.method ?? 'GET',
     postFieldName: provider.postFieldName ?? 'url',

@@ -39,6 +39,6 @@ Code is built inside `public/build/` and the finished ZIP is in the `web-ext-art
 
 ## Screenshots
 
-![Screenshot](screenshot.png?raw=true "Screenshot")
+![Screenshot](screenshot.png?raw=true 'Screenshot')
 
-![Options](options.png?raw=true "Options")
+![Options](options.png?raw=true 'Options')

@@ -1,17 +1,10 @@
-export const isNullish = <T>(
-  argument: T | undefined | null,
-): argument is undefined | null => argument === null || argument === undefined;
+export const isNullish = <T>(argument: T | undefined | null): argument is undefined | null =>
+  argument === null || argument === undefined;
 
-export const getMessage = (
-  key: string,
-  parameters?: string | string[] | undefined,
-) => chrome.i18n.getMessage(key, parameters) || `??${key}??`;
+export const getMessage = (key: string, parameters?: string | string[] | undefined) =>
+  chrome.i18n.getMessage(key, parameters) || `??${key}??`;
 
-export const arraymove = <T>(
-  array: T[],
-  fromIndex: number,
-  toIndex: number,
-): T[] => {
+export const arraymove = <T>(array: T[], fromIndex: number, toIndex: number): T[] => {
   const clonedArray = [...array];
   const [element] = clonedArray.splice(fromIndex, 1);
   clonedArray.splice(toIndex, 0, element);
@@ -36,9 +29,7 @@ export const base64EncodeIcon = (ctx: CanvasRenderingContext2D): string => {
   const pngBase64 = ctx.canvas.toDataURL();
   const { data: pixels } = ctx.getImageData(0, 0, 24, 24);
 
-  const isTransparent = pixels.some(
-    (value, index) => index % 4 === 3 && value !== 255,
-  );
+  const isTransparent = pixels.some((value, index) => index % 4 === 3 && value !== 255);
   if (isTransparent) {
     return pngBase64;
   }
