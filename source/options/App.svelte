@@ -4,13 +4,11 @@
   import Form from './components/Form.svelte';
   import { options } from './stores/options-store';
 
-  let doneLoading = false;
-  let extensionVersion = '';
+  let doneLoading = $state(false);
+  let extensionVersion = $state('');
 
   onMount(async () => {
-    document.title = `${getMessage('extensionName')} | ${getMessage(
-      'optionsPageTitle',
-    )}`;
+    document.title = `${getMessage('extensionName')} | ${getMessage('optionsPageTitle')}`;
     extensionVersion = chrome.runtime.getManifest().version;
     await options.loadFromStorage();
     doneLoading = true;

@@ -1,15 +1,21 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { fly, slide } from 'svelte/transition';
-  import type { StorageProvider } from '../../types';
-  import { base64EncodeIcon, getMessage, isFirefox } from "../../utils";
+  import { base64EncodeIcon, getMessage, isFirefox } from '../../utils';
   import { options } from '../stores/options-store';
 
-  export let index: number;
-  export let provider: StorageProvider;
-  export let onDragStart: (index: number) => void;
-  export let onDragEnd: () => void;
+  interface Props {
+    index: number;
+    onDragStart: (index: number) => void;
+    onDragEnd: () => void;
+  }
 
-  let isDragging = false;
+  let { index, onDragStart, onDragEnd }: Props = $props();
+
+  const isPost = $derived($options.storageProviders[index].method === 'POST');
+  const iconUrl = $derived(getIcon($options.storageProviders[index].icon));
+
+  let isDragging = $state(false);
 
   const handleDragStart = () => {
     isDragging = true;
@@ -21,27 +27,28 @@
     onDragEnd();
   };
 
-  const advancedOptionsChanged = provider.stripProtocol || provider.doNotEncodeUrl || provider.method === 'POST'
-
-  let showAdvanced = advancedOptionsChanged;
-  let errorMsg: string | null = null;
+  let showAdvanced = $state(
+    untrack(() => {
+      const provider = $options.storageProviders[index];
+      return provider.stripProtocol || provider.doNotEncodeUrl || provider.method === 'POST';
+    }),
+  );
+  let errorMsg: string | null = $state(null);
 
   const hideAlert = () => {
     errorMsg = null;
-  }
+  };
 
-  const getIcon = (icon: string) => {
+  function getIcon(icon: string) {
     if (icon.startsWith('icons/')) {
       return chrome.runtime.getURL(icon);
     }
     return icon;
   }
 
-  $: iconUrl = getIcon(provider.icon);
-
   const uploadIcon = () => {
     if (!isFirefox) {
-      errorMsg = getMessage("msgIconUploadNotSupported");
+      errorMsg = getMessage('msgIconUploadNotSupported');
       return;
     }
 
@@ -84,17 +91,15 @@
         }
         ctx.drawImage(tmpImg, 0, 0, 24, 24);
 
-        provider.icon = base64EncodeIcon(ctx);
+        $options.storageProviders[index].icon = base64EncodeIcon(ctx);
       });
 
       tmpImg.src = URL.createObjectURL(file);
     });
-    
+
     fileInput.click();
-  }
-
+  };
 </script>
-
 
 <fieldset
   class="input-group provider-item"
@@ -102,8 +107,8 @@
   name="storageProviders"
   transition:fly
   draggable="true"
-  on:dragstart={handleDragStart}
-  on:dragend={handleDragEnd}
+  ondragstart={handleDragStart}
+  ondragend={handleDragEnd}
 >
   <div
     class="drag-handle input-group-text"
@@ -118,12 +123,12 @@
       class="form-check-input"
       type="checkbox"
       name="selected"
-      bind:checked={provider.selected}
+      bind:checked={$options.storageProviders[index].selected}
     />
   </div>
   <div class="input-group-text">
-    <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
-    <img class="pointer" alt="Icon" width="24" height="24" src={iconUrl} on:click={uploadIcon} />
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+    <img class="pointer" alt="Icon" width="24" height="24" src={iconUrl} onclick={uploadIcon} />
   </div>
   <input
     class="form-control"
@@ -133,30 +138,32 @@
     required
     minlength="2"
     maxlength="15"
-    bind:value={provider.name}
+    bind:value={$options.storageProviders[index].name}
   />
   <input
     class="form-control w-50"
     type="url"
     name="url"
-    placeholder={provider.method === 'POST' ? getMessage('providerURLPlaceholderPOST') : getMessage('providerURLPlaceholder')}
+    placeholder={isPost
+      ? getMessage('providerURLPlaceholderPOST')
+      : getMessage('providerURLPlaceholder')}
     required
-    pattern={provider.method === 'POST' ? 'https?:\/\/.*' : 'https?:\/\/.*%s.*'}
-    bind:value={provider.url}
+    pattern={isPost ? 'https?:\/\/.*' : 'https?:\/\/.*%s.*'}
+    bind:value={$options.storageProviders[index].url}
   />
   <button
     class="btn btn-sm"
     class:btn-outline-secondary={!showAdvanced}
     class:btn-secondary={showAdvanced}
     type="button"
-    on:click={() => showAdvanced = !showAdvanced}
-  >⚙
+    onclick={() => (showAdvanced = !showAdvanced)}
+    >⚙
   </button>
   <button
     class="btn btn-sm btn-outline-danger"
     type="button"
-    on:click={() => options.removeProvider(index)}
-  >❌
+    onclick={() => options.removeProvider(index)}
+    >❌
   </button>
 </fieldset>
 
@@ -166,14 +173,24 @@
       <div class="col">
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <input bind:checked={provider.doNotEncodeUrl} class="form-check-input" type="checkbox" name="doNotEncodeUrl">
+            <input
+              bind:checked={$options.storageProviders[index].doNotEncodeUrl}
+              class="form-check-input"
+              type="checkbox"
+              name="doNotEncodeUrl"
+            />
             {getMessage('doNotEncodeUrlLabel')}
           </label>
         </div>
 
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <input bind:checked={provider.stripProtocol} class="form-check-input" type="checkbox" name="stripProtocol">
+            <input
+              bind:checked={$options.storageProviders[index].stripProtocol}
+              class="form-check-input"
+              type="checkbox"
+              name="stripProtocol"
+            />
             {getMessage('stripProtocolLabel')}
           </label>
         </div>
@@ -188,7 +205,7 @@
         <select
           id="method-{index}"
           class="form-select form-select-sm"
-          bind:value={provider.method}
+          bind:value={$options.storageProviders[index].method}
           name="method"
         >
           <option value="GET">GET</option>
@@ -196,7 +213,7 @@
         </select>
       </div>
 
-      {#if provider.method === 'POST'}
+      {#if isPost}
         <div class="col-md-4">
           <label class="form-label" for="postFieldName-{index}">
             {getMessage('postFieldNameLabel')}
@@ -207,7 +224,7 @@
             type="text"
             name="postFieldName"
             placeholder="url"
-            bind:value={provider.postFieldName}
+            bind:value={$options.storageProviders[index].postFieldName}
           />
         </div>
 
@@ -218,10 +235,12 @@
           <select
             id="contentType-{index}"
             class="form-select form-select-sm"
-            bind:value={provider.contentType}
+            bind:value={$options.storageProviders[index].contentType}
             name="contentType"
           >
-            <option value="application/x-www-form-urlencoded">application/x-www-form-urlencoded</option>
+            <option value="application/x-www-form-urlencoded"
+              >application/x-www-form-urlencoded</option
+            >
             <option value="multipart/form-data">multipart/form-data</option>
           </select>
         </div>
@@ -233,18 +252,15 @@
 {#if errorMsg !== null}
   <div class="row mt-3" transition:fly>
     <div class="col">
-      <div
-        class="alert alert-danger alert-dismissible"
-        role="alert"
-      >
+      <div class="alert alert-danger alert-dismissible" role="alert">
         {errorMsg}
         <button
           type="button"
           class="btn-close"
           data-bs-dismiss="alert"
           aria-label="Close"
-          on:click={hideAlert}
-        >&nbsp;
+          onclick={hideAlert}
+          >&nbsp;
         </button>
       </div>
     </div>

@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { sassPlugin } from 'esbuild-sass-plugin';
 import sveltePlugin from 'esbuild-svelte';
-import { sveltePreprocess } from 'svelte-preprocess';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,12 +31,7 @@ const context = await esbuild.context({
   outdir: path.resolve(__dirname, 'public', 'build'),
   logLevel: 'info',
   legalComments: 'none',
-  plugins: [
-    sassPlugin({ quietDeps: true }),
-    sveltePlugin({
-      preprocess: sveltePreprocess(),
-    }),
-  ],
+  plugins: [sassPlugin({ quietDeps: true, silenceDeprecations: ['import'] }), sveltePlugin()],
 });
 
 if (isProduction) {

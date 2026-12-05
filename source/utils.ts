@@ -42,5 +42,5 @@ export const base64EncodeIcon = (ctx: CanvasRenderingContext2D): string => {
 };
 
 export const isFirefox =
-  // @ts-ignore
-  typeof window !== 'undefined' && window.browser && browser.runtime;
+  typeof chrome !== 'undefined' &&
+  chrome.runtime?.getURL('').startsWith('moz-extension://') === true;

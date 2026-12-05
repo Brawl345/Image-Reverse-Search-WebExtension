@@ -1,7 +1,7 @@
-/// <reference types="svelte" />
+import { mount } from 'svelte';
 import App from './App.svelte';
 import './options.scss';
 
-new App({
+mount(App, {
   target: document.body,
 });
