@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { MediaQuery } from 'svelte/reactivity';
   import { getMessage } from '../utils';
   import Form from './components/Form.svelte';
   import { options } from './stores/options-store';
@@ -13,13 +14,18 @@
     await options.loadFromStorage();
     doneLoading = true;
   });
+
+  const isDarkMode = new MediaQuery('prefers-color-scheme: dark');
+  $effect(() => {
+    document.documentElement.dataset.bsTheme = isDarkMode.current ? 'dark' : 'light';
+  });
 </script>
 
 <main class="container mt-3">
   {#if doneLoading}
     <h1 class="text-center">{getMessage('extensionName')}</h1>
 
-    <div class="p-3 bg-light">
+    <div class="p-3 bg-body-tertiary">
       <Form />
     </div>
   {:else}
