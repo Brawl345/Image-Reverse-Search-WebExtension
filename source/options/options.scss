@@ -1,6 +1,7 @@
 @import 'bootstrap/scss/functions';
 
 $enable-gradients: true;
+$color-mode-type: media-query;
 
 @import 'bootstrap/scss/variables';
 @import 'bootstrap/scss/maps';
@@ -28,7 +29,7 @@ $enable-gradients: true;
 
 .drag-handle {
   cursor: grab;
-  color: $secondary;
+  color: var(--bs-secondary-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,7 +37,7 @@ $enable-gradients: true;
   user-select: none;
 
   &:hover {
-    background-color: $gray-200;
+    background-color: var(--bs-secondary-bg);
   }
 
   &:active {

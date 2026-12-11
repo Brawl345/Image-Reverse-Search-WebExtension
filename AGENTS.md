@@ -7,7 +7,7 @@ TypeScript, Svelte 5 options page (`source/options/`), service worker (`source/s
 - `npm run build`: production build
 - `npm run check`: svelte-check (`.ts` and `.svelte`), Oxlint, Oxfmt check, Vitest, `web-ext lint`. Run after every change
 - `npm run format`: Oxfmt, including `.svelte` files
-- Never run `npm run dev` (watcher) or `start:*` (the user starts the browser)
+- Never run `npm run dev` (watcher)
 
 ## Rules
 

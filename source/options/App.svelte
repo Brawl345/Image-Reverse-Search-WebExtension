@@ -19,7 +19,7 @@
   {#if doneLoading}
     <h1 class="text-center">{getMessage('extensionName')}</h1>
 
-    <div class="p-3 bg-light">
+    <div class="p-3 bg-body-tertiary">
       <Form />
     </div>
   {:else}
