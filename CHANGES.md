@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Add dark mode for options & post page
+
+## v4.4.4
+
+- Dependency updates and migrate to Svelte 5
+- Add required data collection permission for Firefox (No new data is collected! Only the manifest key is new.)
+
 ## v4.4.3
 
 - Remove consent dialog again, due to Mozilla's new "Implicit Consent for Self-Evident, Single-Use Extension" policy
